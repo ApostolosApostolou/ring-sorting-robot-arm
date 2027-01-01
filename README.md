@@ -4,7 +4,7 @@ A small robot arm looks at a ring, decides whether it is good or bad, and pushes
 
 ![The arm sorts a good ring to one side and a cracked ring to the other](docs/images/demo.gif)
 
-**[Watch the full demo on YouTube](https://youtu.be/0QXiawvnYnI)**
+**[Watch the full demo on YouTube](https://youtube.com/shorts/SeyzgDSQpek)**
 
 ## The task
 
