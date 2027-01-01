@@ -142,14 +142,14 @@ cd src
 
 Then go through the scripts in this order. Keep the area around the arm clear: **most scripts first move it to its home pose, straight up**, and the servos stay powered when a script ends.
 
-1. Enter your link lengths, joint offsets, serial port and camera number in [`robot_params.py`](src/robot_params.py).
+1. Enter your own values in [`robot_params.py`](src/robot_params.py): link lengths, joint offsets, serial port, camera number, and the camera's position relative to the stylus tip (`T45`). If the camera position is wrong, the arm will miss the rings.
 2. `python demo_points.py` moves the arm to a few points. Check that they are where you expect.
-3. `python calib_intrinsics.py` calibrates the lens with a checkerboard.
-4. `python camera_check.py` helps you measure the table height. Click a point in the image and press G: the stylus should stop right above it, which tests everything so far.
+3. `python calib_intrinsics.py` calibrates the lens with a printed checkerboard. It expects 8 × 6 inner corners and 30 mm squares. For another board, change `BOARD` and `SQUARE_MM` at the top of the file.
+4. `python camera_check.py` helps you measure the table height (press T), which also goes in `robot_params.py`. Then click a point in the image and press G: the stylus should stop right above it, which tests everything so far.
 5. `python detect_rings.py` shows live detection without sorting.
 6. `python main_mission.py` runs the full loop.
 
-`capture_rings.py` is optional. It saves photos of your own rings, which is useful for tuning the detection.
+`capture_rings.py` is optional. It saves photos of your own rings, which is useful for tuning the detection. Two of our photos are in [`src/data/rings`](src/data/rings), so you can check the detection before connecting the arm: `python detect_rings.py data/rings/20261110_141005_000.png`.
 
 > **Note:** this was only tested on Linux. It should also work on Windows and macOS, but the serial port has a different name there (for example `COM3` on Windows). Also check that the camera's autofocus is really off, because the calibration only holds for a fixed focus.
 
