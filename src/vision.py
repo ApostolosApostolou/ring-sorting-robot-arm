@@ -1,6 +1,7 @@
 # Camera helpers: open the camera, grab frames, pixel <-> base frame
 # Camera frame c (OpenCV): z_c along the optical axis, x_c right, y_c down in the image
 import os
+import sys
 import numpy as np
 import cv2
 
@@ -11,7 +12,8 @@ INTRINSICS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cali
 
 
 def open_camera():
-    cap = cv2.VideoCapture(P.CAMERA_INDEX, cv2.CAP_V4L2)
+    backend = cv2.CAP_V4L2 if sys.platform.startswith("linux") else cv2.CAP_ANY  # other systems: OpenCV chooses
+    cap = cv2.VideoCapture(P.CAMERA_INDEX, backend)
     if not cap.isOpened():
         raise IOError(f"cannot open camera {P.CAMERA_INDEX} (try another CAMERA_INDEX in robot_params.py)")
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, P.FRAME_W)

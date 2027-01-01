@@ -131,7 +131,7 @@ Code: [`MyRobot.py`](src/MyRobot.py) (motion), [`dxl.py`](src/dxl.py) (servo com
 
 ## Try it yourself
 
-You need a similar arm with four AX-12A servos, a USB camera and a Linux computer. Install the code first:
+You need a similar arm with four AX-12A servos and a USB camera. Install the code first:
 
 ```bash
 git clone https://github.com/ApostolosApostolou/ring-sorting-robot-arm.git
@@ -150,6 +150,8 @@ Then go through the scripts in this order. Keep the area around the arm clear: *
 6. `python main_mission.py` runs the full loop.
 
 `capture_rings.py` is optional. It saves photos of your own rings, which is useful for tuning the detection.
+
+> **Note:** this was only tested on Linux. It should also work on Windows and macOS, but the serial port has a different name there (for example `COM3` on Windows). Also check that the camera's autofocus is really off, because the calibration only holds for a fixed focus.
 
 ## Limitations and ideas
 

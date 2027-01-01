@@ -15,7 +15,7 @@ HOME_DEG = np.array([0.0, 90.0, 0.0, 0.0])  # arm straight up
 
 # Servos
 MOTOR_IDS = [1, 2, 3, 4]
-DEVICENAME = "/dev/ttyACM0"
+DEVICENAME = "/dev/ttyACM0"  # serial port, e.g. "COM3" on Windows, "/dev/tty.usbmodem..." on macOS
 BAUDRATE = 1_000_000
 SPEED = 0.1              # moving speed, fraction of max (0, 1]
 TORQUE = 1.0             # torque limit, fraction of max (0, 1]
@@ -29,7 +29,7 @@ T45 = np.array([[1, 0, 0, -26.0],   # measured on the robot
                 [0, 0, 0, 1.0]])
 
 # Camera
-CAMERA_INDEX = 2             # /dev/videoN of the USB camera
+CAMERA_INDEX = 2             # number of the USB camera (N in /dev/videoN on Linux)
 FRAME_W, FRAME_H = 640, 480  # image size [px]
 CAM_ROLL_DEG = 90            # camera rotation about its optical axis
 
