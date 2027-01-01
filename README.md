@@ -22,18 +22,11 @@ The arm has no gripper. It puts the stylus into the hole of the ring and drags i
 
 ## The loop
 
-```mermaid
-flowchart LR
-    A[Look down<br/>at the table] --> B{Ring still<br/>for 2 s?}
-    B -- no --> A
-    B -- yes --> C[Inspect:<br/>size and cracks]
-    C --> D[Locate:<br/>pixels to mm]
-    D --> E[Insert stylus<br/>and drag]
-    E --> F[Go back and wait<br/>for a clear view]
-    F --> A
-```
+Calibration is done once. After that, the robot repeats the same loop for every ring: look, inspect, locate, drag, and return for the next one.
 
-[`main_mission.py`](src/main_mission.py) runs this loop. To make it work, we need to answer five questions.
+![System overview: calibration is done once, then the sorting loop runs for every ring](docs/images/system_overview.png)
+
+[`main_mission.py`](src/main_mission.py) runs the loop. To make it work, we need to answer five questions.
 
 ## Step 1: Where is the tip of the arm?
 
