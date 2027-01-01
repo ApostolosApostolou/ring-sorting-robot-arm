@@ -131,6 +131,8 @@ Code: [`MyRobot.py`](src/MyRobot.py) (motion), [`dxl.py`](src/dxl.py) (servo com
 
 ## Try it yourself
 
+You need a similar arm with four AX-12A servos, a USB camera and a Linux computer. Install the code first:
+
 ```bash
 git clone https://github.com/ApostolosApostolou/ring-sorting-robot-arm.git
 cd ring-sorting-robot-arm
@@ -138,19 +140,7 @@ pip install -r requirements.txt
 cd src
 ```
 
-### Without a robot
-
-Run the inspection on the two sample photos:
-
-```bash
-python detect_rings.py data/rings/20261110_141005_000.png data/rings/20261110_141018_001.png
-```
-
-It prints the verdict, position and diameter of every ring and shows the annotated photo. Press any key in the image window to continue.
-
-### With a robot
-
-The code expects Linux and four AX-12A servos. Keep the area around the arm clear: **most scripts first move it to its home pose, straight up**, and the servos stay powered when a script ends.
+Then go through the scripts in this order. Keep the area around the arm clear: **most scripts first move it to its home pose, straight up**, and the servos stay powered when a script ends.
 
 1. Enter your link lengths, joint offsets, serial port and camera number in [`robot_params.py`](src/robot_params.py).
 2. `python demo_points.py` moves the arm to a few points. Check that they are where you expect.
@@ -159,7 +149,7 @@ The code expects Linux and four AX-12A servos. Keep the area around the arm clea
 5. `python detect_rings.py` shows live detection without sorting.
 6. `python main_mission.py` runs the full loop.
 
-`capture_rings.py` is optional. It saves your own ring photos for testing without the robot.
+`capture_rings.py` is optional. It saves photos of your own rings, which is useful for tuning the detection.
 
 ## Limitations and ideas
 
