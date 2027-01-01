@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# created by the scripts
+src/calib/intrinsics_images/
+src/data/detections/
